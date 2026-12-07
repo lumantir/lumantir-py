@@ -6,7 +6,7 @@
 <p align="center"><b>The whole world, live, from your terminal.</b><br><sub>We compute the future.</sub></p>
 
 <p align="center">
-  <a href="https://lumantir.com/en/agente/"><img alt="Get your key" src="https://img.shields.io/badge/get%20your%20key-lumantir.com-F0A019?style=flat-square&labelColor=0F0E0D"></a>
+  <a href="https://lumantir.com/en/agent/"><img alt="Get your key" src="https://img.shields.io/badge/get%20your%20key-lumantir.com-F0A019?style=flat-square&labelColor=0F0E0D"></a>
   <img alt="Python" src="https://img.shields.io/badge/python-3.9%2B-FAFAF9?style=flat-square&labelColor=0F0E0D">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-85827C?style=flat-square&labelColor=0F0E0D">
 </p>
@@ -28,7 +28,7 @@ pip install lumantir
 lumantir login lum_your_key
 ```
 
-Your key (`lum_...`) is at **[lumantir.com/en/agente](https://lumantir.com/en/agente/)**. You can also set it as `LUMANTIR_API_KEY`.
+Your key (`lum_...`) is at **[lumantir.com/en/agent](https://lumantir.com/en/agent/)**. You can also set it as `LUMANTIR_API_KEY`.
 
 ## Commands
 
@@ -63,7 +63,7 @@ lm.worry("oil")
 lm.whatif("Hormuz closes for 14 days")
 lm.briefing()
 
-lm.call("guerras", pais="Taiwan")   # any Lumantir tool, raw answer
+lm.call("wars", country="Taiwan")   # any Lumantir tool, raw answer
 ```
 
 Errors are plain exceptions: `AuthError`, `PlanError`, `RateLimitError` (with `retry_after`), `LumantirError`.
@@ -84,7 +84,7 @@ The tests run against a local fake server; no key needed.
 
 ## License
 
-MIT for this code. The answers belong to Lumantir and follow the [terms of use](https://lumantir.com/en/agente/#termos): personal or internal use, no resale, no model training.
+MIT for this code. The answers belong to Lumantir and follow the [terms of use](https://lumantir.com/en/agent/#termos): personal or internal use, no resale, no model training.
 
 ---
 

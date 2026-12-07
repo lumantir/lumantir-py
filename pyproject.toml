@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "lumantir"
-version = "0.1.0"
+version = "0.1.1"
 description = "The world, live, from your terminal: risk, regions, forecasts and what-ifs from Lumantir."
 readme = "README.md"
 license = "MIT"
@@ -26,7 +26,7 @@ test = ["pytest>=7"]
 
 [project.urls]
 Homepage = "https://lumantir.com"
-"Get a key" = "https://lumantir.com/en/agente/"
+"Get a key" = "https://lumantir.com/en/agent/"
 Source = "https://github.com/lumantir/lumantir-py"
 
 [project.scripts]
