@@ -4,9 +4,9 @@
     lm = Lumantir()              # reads LUMANTIR_API_KEY
     print(lm.now().answer)
 
-Get your key at https://lumantir.com/en/agente/
+Get your key at https://lumantir.com/en/agent/
 """
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 from .client import (  # noqa: E402
     KEY_URL, AuthError, DataUnavailable, Forecast, Level, Lumantir, LumantirError, PlanError, RateLimitError, Report, Section,
