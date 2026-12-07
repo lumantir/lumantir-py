@@ -38,7 +38,7 @@ def test_json(server, capsys):
 def test_bad_key_exit_code(server):
     con = Console(record=True, width=100)
     assert main(["now"], client=Lumantir("lum_bad", base_url=server.url), console=con) == 2
-    assert "lumantir.com/en/agente" in con.export_text()
+    assert "lumantir.com/en/agent" in con.export_text()
 
 
 def test_login(tmp_path, monkeypatch):

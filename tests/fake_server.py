@@ -8,7 +8,7 @@ from pathlib import Path
 
 FIX = json.loads((Path(__file__).parent / "fixtures.json").read_text(encoding="utf-8"))
 KEY = "lum_test_key"
-PAID = {"ceu", "navios", "tensao"}
+PAID = {"air_traffic", "vessels", "tension"}
 
 
 class FakeServer:
@@ -48,17 +48,19 @@ class FakeServer:
     def answer(self, name: str, args: dict) -> dict:
         def err(t):
             return {"content": [{"type": "text", "text": t}], "isError": True}
-        if name == "e_se":
-            return err("Unknown tool: e_se")
+        if name == "what_if":
+            return err("Unknown tool: what_if")
         if name in PAID and self.plan == "entry":
-            return err(f"The `{name}` tool requires a paid plan (Agents or MCP Business). See plans at https://lumantir.com/en/agente/")
+            return err(f"The `{name}` tool requires a paid plan (Agents or MCP Business). See plans at https://lumantir.com/en/agent/")
         key = name
-        if name == "guerras" and args.get("pais"):
-            key = "guerras_pais" if args["pais"].lower() in ("taiwan", "twn") else "guerras_sem"
-        if name == "mercados" and args.get("busca") and args["busca"].lower() not in ("gold", "oil"):
-            key = "mercados_vazio"
-        if name == "previsoes" and args.get("busca") and args["busca"].lower() not in ("oil", "strait", "shipping"):
-            key = "previsoes_vazio"
+        if name == "wars" and args.get("country"):
+            key = "wars_country" if args["country"].lower() in ("taiwan", "twn") else "wars_none"
+        if name == "markets" and args.get("query") and args["query"].lower() not in ("gold", "oil"):
+            key = "markets_empty"
+        if name == "forecasts" and args.get("query") and args["query"].lower() not in ("oil", "strait", "shipping"):
+            key = "forecasts_empty"
+        if key not in FIX:  # old or misspelled names fail loudly
+            return err(f"Unknown tool: {name}")
         data = dict(FIX[key])
         data["licenca"] = {"ref": "test"}
         return {"content": [{"type": "text", "text": json.dumps(data)}], "isError": False}
